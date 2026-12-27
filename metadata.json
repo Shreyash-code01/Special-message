@@ -1,0 +1,6 @@
+{
+  "name": "For Mina — A Love Story by Shreyash",
+  "description": "A dreamy, mobile-first interactive romantic proposal crafted by Shreyash for Mina.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
