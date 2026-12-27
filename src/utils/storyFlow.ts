@@ -21,85 +21,85 @@ export const GALLERY_AUTOPLAY_MS = 4800;
 export const MINA_GALLERY_SLIDES: readonly GallerySlide[] = [
   {
     id: 'tree-smile',
-    src: '/assets/mina/mina_4_tree_smile.jpg',
+    src: './assets/mina/mina_4_tree_smile.jpg',
     alt: 'Mina smiling warmly next to a decorated tree',
     caption: 'Your smile is beautiful.',
     objectPosition: 'center 26%',
   },
   {
     id: 'yellow-suit',
-    src: '/assets/mina/mina_1_yellow_suit.jpg',
+    src: './assets/mina/mina_1_yellow_suit.jpg',
     alt: 'Mina looking radiant in a mustard yellow traditional suit and sunglasses',
     caption: 'You always look amazing.',
     objectPosition: 'center 6%',
   },
   {
     id: 'moon-profile',
-    src: '/assets/mina/mina_2_moon_profile.jpg',
+    src: './assets/mina/mina_2_moon_profile.jpg',
     alt: 'Mina sitting peacefully in profile in front of a textured moon wall',
     caption: 'One of my favorite pictures.',
     objectPosition: 'center 52%',
   },
   {
     id: 'moon-right',
-    src: '/assets/mina/mina_3_moon_right.jpg',
+    src: './assets/mina/mina_3_moon_right.jpg',
     alt: 'Mina looking gently to the side in front of the moon wall',
     caption: 'Every picture feels special.',
     objectPosition: 'center 52%',
   },
   {
     id: 'balcony-flowers',
-    src: '/assets/mina/mina_5_balcony.jpg',
+    src: './assets/mina/mina_5_balcony.jpg',
     alt: 'Mina standing on a sunny balcony beside bright pink bougainvillea flowers',
     caption: 'Always effortlessly graceful.',
     objectPosition: 'center 42%',
   },
   {
     id: 'white-tee',
-    src: '/assets/mina/mina_6_white_tee.jpg',
+    src: './assets/mina/mina_6_white_tee.jpg',
     alt: 'Mina smiling softly in a white tee in front of the moon wall',
     caption: 'So sweet in every moment.',
     objectPosition: 'center 35%',
   },
   {
     id: 'green-tee',
-    src: '/assets/mina/mina_7_green_tee.jpg',
+    src: './assets/mina/mina_7_green_tee.jpg',
     alt: 'Mina looking gently away in a dark green tee beside the moon wall',
     caption: 'My favorite kind of magic.',
     objectPosition: 'center 55%',
   },
 ];
 
-export const PROPOSAL_STICKER_SRC = '/assets/aistudio/LOVE_89425f5f.gif';
+export const PROPOSAL_STICKER_SRC = './assets/aistudio/LOVE_89425f5f.gif';
 
-export const PROPOSAL_PLEASE_GIF_SRC = '/assets/aistudio/ple_2bbddf7d.gif';
+export const PROPOSAL_PLEASE_GIF_SRC = './assets/aistudio/ple_2bbddf7d.gif';
 
-export const PROPOSAL_SAD_GIF_SRC = '/assets/aistudio/sad_db4d5f41.gif';
+export const PROPOSAL_SAD_GIF_SRC = './assets/aistudio/sad_db4d5f41.gif';
 
-export const CELEBRATION_REACTION_GIF_SRC = '/assets/aistudio/baby_03c05d7c.gif';
+export const CELEBRATION_REACTION_GIF_SRC = './assets/aistudio/baby_03c05d7c.gif';
 
 export const NO_CRYING_CAT_GIF_SRC =
-  '/assets/aistudio/crying-gif-a248f22k99zyc9fy_f6d20e24.gif';
+  './assets/aistudio/crying-gif-a248f22k99zyc9fy_f6d20e24.gif';
 
 export const NO_CRYING_BABY_GIF_SRC =
-  '/assets/aistudio/cute-crying-baby-0xzo9rwr6hfxmb4a__1__a2c71302.gif';
+  './assets/aistudio/cute-crying-baby-0xzo9rwr6hfxmb4a__1__a2c71302.gif';
 
 export const NO_PLIISSSS_IMG_SRC =
-  '/assets/aistudio/eab94c68-e927-41d1-be5c-31c01fcce55d_6b1ebf71.jpeg';
+  './assets/aistudio/eab94c68-e927-41d1-be5c-31c01fcce55d_6b1ebf71.jpeg';
 
 export const NO_MAAN_JAO_CUTIE_IMG_SRC =
-  '/assets/aistudio/Maan_jao_cutie___61dd3c99.jpeg';
+  './assets/aistudio/Maan_jao_cutie___61dd3c99.jpeg';
 
 export const NO_CRYING_PANDA_GIF_SRC =
-  '/assets/aistudio/67b66e10-926c-4080-a3ab-88e8b0fb767e_2094ccf6.gif';
+  './assets/aistudio/67b66e10-926c-4080-a3ab-88e8b0fb767e_2094ccf6.gif';
 
-export const CELEBRATION_VIDEO_SRC = '/assets/aistudio/lo_17f9b7aa.mp4';
+export const CELEBRATION_VIDEO_SRC = './assets/aistudio/lo_17f9b7aa.mp4';
 
 export const BACKGROUND_MUSIC_SRC =
-  '/assets/aistudio/Until_I_found_you___best_part____slowed_reverb__256k__7cea356b.mp3';
+  './assets/aistudio/Until_I_found_you___best_part____slowed_reverb__256k__7cea356b.mp3';
 
 export const CELEBRATION_POSTER_SRC =
-  '/src/assets/images/celebration_poster_1798394498944.jpg';
+  './src/assets/images/celebration_poster_1798394498944.jpg';
 
 export interface ProposalSequenceStep {
   id: string;

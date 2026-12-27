@@ -51,7 +51,7 @@ test('story stages advance and step back in exact base order', () => {
 test('gallery slide index wraps safely forward and backward', () => {
   assert.equal(MINA_GALLERY_SLIDES.length, 7);
   for (const slide of MINA_GALLERY_SLIDES) {
-    assert.match(slide.src, /^\/assets\/mina\/mina_.*\.jpg$/);
+    assert.match(slide.src, /^\.\/assets\/mina\/mina_.*\.jpg$/);
   }
   assert.equal(wrapSlideIndex(0, 7), 0);
   assert.equal(wrapSlideIndex(7, 7), 0);
@@ -98,15 +98,15 @@ test('progress index and reset state align cleanly', () => {
 test('proposal 10-tap No sequence uses all uploaded GIFs with exact messages and stops moving at tap 10', () => {
   assert.equal(PROPOSAL_SEQUENCE.length, 11);
   assert.equal(getProposalStep(0).note, null);
-  assert.equal(getProposalStep(1).gifSrc, '/assets/aistudio/crying-gif-a248f22k99zyc9fy_f6d20e24.gif');
+  assert.equal(getProposalStep(1).gifSrc, './assets/aistudio/crying-gif-a248f22k99zyc9fy_f6d20e24.gif');
   assert.equal(getProposalStep(1).note, 'Are you sure? 🥺');
-  assert.equal(getProposalStep(2).gifSrc, '/assets/aistudio/cute-crying-baby-0xzo9rwr6hfxmb4a__1__a2c71302.gif');
+  assert.equal(getProposalStep(2).gifSrc, './assets/aistudio/cute-crying-baby-0xzo9rwr6hfxmb4a__1__a2c71302.gif');
   assert.equal(getProposalStep(2).note, 'Please think once more... ❤️');
-  assert.equal(getProposalStep(3).gifSrc, '/assets/aistudio/eab94c68-e927-41d1-be5c-31c01fcce55d_6b1ebf71.jpeg');
+  assert.equal(getProposalStep(3).gifSrc, './assets/aistudio/eab94c68-e927-41d1-be5c-31c01fcce55d_6b1ebf71.jpeg');
   assert.equal(getProposalStep(3).note, 'Pretty please? 🥹');
-  assert.equal(getProposalStep(4).gifSrc, '/assets/aistudio/Maan_jao_cutie___61dd3c99.jpeg');
+  assert.equal(getProposalStep(4).gifSrc, './assets/aistudio/Maan_jao_cutie___61dd3c99.jpeg');
   assert.equal(getProposalStep(4).note, 'Maan jao na... 🙏❤️');
-  assert.equal(getProposalStep(5).gifSrc, '/assets/aistudio/67b66e10-926c-4080-a3ab-88e8b0fb767e_2094ccf6.gif');
+  assert.equal(getProposalStep(5).gifSrc, './assets/aistudio/67b66e10-926c-4080-a3ab-88e8b0fb767e_2094ccf6.gif');
   assert.equal(getProposalStep(10).note, 'Okay... you can choose honestly now.');
 
   // Every step preserves aspect ratio (contain) and never repeats the previous GIF/image
@@ -123,11 +123,11 @@ test('proposal 10-tap No sequence uses all uploaded GIFs with exact messages and
   assert.equal(usedGifs.has(PROPOSAL_PLEASE_GIF_SRC), true);
   assert.equal(usedGifs.has(PROPOSAL_SAD_GIF_SRC), true);
   assert.equal(usedGifs.has(CELEBRATION_REACTION_GIF_SRC), true);
-  assert.equal(usedGifs.has('/assets/aistudio/crying-gif-a248f22k99zyc9fy_f6d20e24.gif'), true);
-  assert.equal(usedGifs.has('/assets/aistudio/cute-crying-baby-0xzo9rwr6hfxmb4a__1__a2c71302.gif'), true);
-  assert.equal(usedGifs.has('/assets/aistudio/eab94c68-e927-41d1-be5c-31c01fcce55d_6b1ebf71.jpeg'), true);
-  assert.equal(usedGifs.has('/assets/aistudio/Maan_jao_cutie___61dd3c99.jpeg'), true);
-  assert.equal(usedGifs.has('/assets/aistudio/67b66e10-926c-4080-a3ab-88e8b0fb767e_2094ccf6.gif'), true);
+  assert.equal(usedGifs.has('./assets/aistudio/crying-gif-a248f22k99zyc9fy_f6d20e24.gif'), true);
+  assert.equal(usedGifs.has('./assets/aistudio/cute-crying-baby-0xzo9rwr6hfxmb4a__1__a2c71302.gif'), true);
+  assert.equal(usedGifs.has('./assets/aistudio/eab94c68-e927-41d1-be5c-31c01fcce55d_6b1ebf71.jpeg'), true);
+  assert.equal(usedGifs.has('./assets/aistudio/Maan_jao_cutie___61dd3c99.jpeg'), true);
+  assert.equal(usedGifs.has('./assets/aistudio/67b66e10-926c-4080-a3ab-88e8b0fb767e_2094ccf6.gif'), true);
 
   // Movement active strictly for taps 1..9 and stops at tap 10
   assert.equal(shouldNoButtonMove(0), false);
@@ -169,7 +169,7 @@ test('music control stays hidden until Begin unlocks audio and formats labels cl
   assert.equal(getMusicToggleAriaLabel(true), 'Pause background music');
   assert.equal(getMusicToggleAriaLabel(false), 'Resume background music');
 
-  assert.match(BACKGROUND_MUSIC_SRC, /^\/assets\/aistudio\/.*\.mp3$/);
-  assert.match(PROPOSAL_STICKER_SRC, /^\/assets\/aistudio\/LOVE_.*\.gif$/);
-  assert.match(CELEBRATION_VIDEO_SRC, /^\/assets\/aistudio\/.*\.mp4$/);
+  assert.match(BACKGROUND_MUSIC_SRC, /^\.\/assets\/aistudio\/.*\.mp3$/);
+  assert.match(PROPOSAL_STICKER_SRC, /^\.\/assets\/aistudio\/LOVE_.*\.gif$/);
+  assert.match(CELEBRATION_VIDEO_SRC, /^\.\/assets\/aistudio\/.*\.mp4$/);
 });
