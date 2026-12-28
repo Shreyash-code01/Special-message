@@ -78,7 +78,7 @@ test('typewriter reveals unicode emojis intact across paragraphs', () => {
   );
   assert.equal(
     LOVE_LETTER_PARAGRAPHS[LOVE_LETTER_PARAGRAPHS.length - 1],
-    'Will you be my Valentine? 🌹❤️',
+    'Will you be mine forever? ❤️',
   );
 });
 

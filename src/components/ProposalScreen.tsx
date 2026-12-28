@@ -267,7 +267,7 @@ export function ProposalScreen({
         </div>
 
         <h1 className="font-display text-balance text-4xl font-semibold leading-[1.15] tracking-tight text-[#3b1c36] sm:text-5xl">
-          Will you be my Valentine?{' '}
+          Will you be mine forever?{' '}
           <span className="align-[0.04em] text-[0.78em]">❤️</span>
         </h1>
 

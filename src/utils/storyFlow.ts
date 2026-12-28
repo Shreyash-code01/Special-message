@@ -368,7 +368,7 @@ export const LOVE_LETTER_PARAGRAPHS: readonly string[] = [
   'Every smile, every photo, and every little moment made me realize how much I admire you.',
   "I know I can't choose your answer, and I'll always respect whatever you decide.",
   'But if your heart says yes...',
-  'Will you be my Valentine? 🌹❤️',
+  'Will you be mine forever? ❤️',
 ];
 
 export const FULL_LOVE_LETTER_TEXT = LOVE_LETTER_PARAGRAPHS.join('\n\n');
