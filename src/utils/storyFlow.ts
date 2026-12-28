@@ -93,6 +93,9 @@ export const NO_MAAN_JAO_CUTIE_IMG_SRC =
 export const NO_CRYING_PANDA_GIF_SRC =
   './assets/aistudio/67b66e10-926c-4080-a3ab-88e8b0fb767e_2094ccf6.gif';
 
+export const NO_ELEVENTH_POPUP_CAT_GIF_SRC =
+  './assets/aistudio/Cat_Farsi_Sad_Sticker_-_Cat_Farsi_Sad_Cry_-_Discover___Share_GIFs_916b4d78.gif';
+
 export const CELEBRATION_VIDEO_SRC = './assets/aistudio/lo_17f9b7aa.mp4';
 
 export const BACKGROUND_MUSIC_SRC =
@@ -110,7 +113,8 @@ export interface ProposalSequenceStep {
   note: string | null;
 }
 
-export const MAX_MOVING_NO_TAPS = 9;
+export const MAX_MOVING_NO_TAPS = 10;
+export const ELEVENTH_NO_POPUP_COUNT = 11;
 
 export const PROPOSAL_SEQUENCE: readonly ProposalSequenceStep[] = [
   {
@@ -211,8 +215,24 @@ export function getProposalStep(noCount: number): ProposalSequenceStep {
   return PROPOSAL_SEQUENCE[safeIndex];
 }
 
-export function shouldNoButtonMove(noCount: number): boolean {
-  return noCount >= 1 && noCount <= MAX_MOVING_NO_TAPS;
+export function shouldNoButtonMove(
+  noCount: number,
+  continueAfterPopup = false,
+): boolean {
+  if (noCount < 1) {
+    return false;
+  }
+  if (noCount <= MAX_MOVING_NO_TAPS) {
+    return true;
+  }
+  return continueAfterPopup;
+}
+
+export function shouldTriggerEleventhNoPopup(
+  nextNoCount: number,
+  alreadyShown: boolean,
+): boolean {
+  return nextNoCount === ELEVENTH_NO_POPUP_COUNT && !alreadyShown;
 }
 
 export interface ButtonRect {

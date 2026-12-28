@@ -6,6 +6,7 @@ import {
   CELEBRATION_VIDEO_SRC,
   LOVE_LETTER_PARAGRAPHS,
   MINA_GALLERY_SLIDES,
+  NO_ELEVENTH_POPUP_CAT_GIF_SRC,
   PROPOSAL_PLEASE_GIF_SRC,
   PROPOSAL_SAD_GIF_SRC,
   PROPOSAL_SEQUENCE,
@@ -24,6 +25,7 @@ import {
   shouldNoButtonMove,
   shouldShowMusicControl,
   shouldSkipLoading,
+  shouldTriggerEleventhNoPopup,
   wrapSlideIndex,
 } from './storyFlow';
 
@@ -129,12 +131,24 @@ test('proposal 10-tap No sequence uses all uploaded GIFs with exact messages and
   assert.equal(usedGifs.has('./assets/aistudio/Maan_jao_cutie___61dd3c99.jpeg'), true);
   assert.equal(usedGifs.has('./assets/aistudio/67b66e10-926c-4080-a3ab-88e8b0fb767e_2094ccf6.gif'), true);
 
-  // Movement active strictly for taps 1..9 and stops at tap 10
+  // Movement active for presses 1..10, pauses on press 11 until Still No resumes it
   assert.equal(shouldNoButtonMove(0), false);
   assert.equal(shouldNoButtonMove(1), true);
   assert.equal(shouldNoButtonMove(9), true);
-  assert.equal(shouldNoButtonMove(10), false);
-  assert.equal(shouldNoButtonMove(11), false);
+  assert.equal(shouldNoButtonMove(10), true);
+  assert.equal(shouldNoButtonMove(11, false), false);
+  assert.equal(shouldNoButtonMove(11, true), true);
+  assert.equal(shouldNoButtonMove(12, true), true);
+
+  // Cute popup triggers strictly once on the 11th press
+  assert.equal(shouldTriggerEleventhNoPopup(10, false), false);
+  assert.equal(shouldTriggerEleventhNoPopup(11, false), true);
+  assert.equal(shouldTriggerEleventhNoPopup(11, true), false);
+  assert.equal(shouldTriggerEleventhNoPopup(12, false), false);
+  assert.equal(
+    NO_ELEVENTH_POPUP_CAT_GIF_SRC,
+    './assets/aistudio/Cat_Farsi_Sad_Sticker_-_Cat_Farsi_Sad_Cry_-_Discover___Share_GIFs_916b4d78.gif',
+  );
 });
 
 test('random No button position stays inside mobile viewport bounds and avoids Yes button', () => {

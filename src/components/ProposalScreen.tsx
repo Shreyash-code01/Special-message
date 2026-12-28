@@ -2,10 +2,12 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { Heart } from 'lucide-react';
 import {
+  NO_ELEVENTH_POPUP_CAT_GIF_SRC,
   PROPOSAL_SEQUENCE,
   computeRandomNoPosition,
   getProposalStep,
   shouldNoButtonMove,
+  shouldTriggerEleventhNoPopup,
   type FloatingPos,
   type ProposalSequenceStep,
 } from '../utils/storyFlow';
@@ -28,6 +30,10 @@ export function ProposalScreen({
   const [noPos, setNoPos] = useState<FloatingPos | null>(null);
   const [prevStep, setPrevStep] = useState<ProposalSequenceStep | null>(null);
   const [incomingVisible, setIncomingVisible] = useState(true);
+  const [eleventhPopupOpen, setEleventhPopupOpen] = useState(false);
+  const [eleventhPopupShown, setEleventhPopupShown] = useState(false);
+  const [continueMovingAfterPopup, setContinueMovingAfterPopup] = useState(false);
+  const [yesGentleGlow, setYesGentleGlow] = useState(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const yesBtnRef = useRef<HTMLButtonElement | null>(null);
   const noBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -35,8 +41,12 @@ export function ProposalScreen({
 
   const step = getProposalStep(noCount);
   const stickerFailed = Boolean(failedSrcs[step.gifSrc]);
-  const isFloating = shouldNoButtonMove(noCount) && noPos !== null;
-  const hasChosenHonestly = noCount >= 11;
+  const popupGifFailed = Boolean(failedSrcs[NO_ELEVENTH_POPUP_CAT_GIF_SRC]);
+  const canFloat = shouldNoButtonMove(
+    noCount,
+    continueMovingAfterPopup || eleventhPopupOpen,
+  );
+  const isFloating = canFloat && noPos !== null;
 
   // Preload all proposal GIFs and images once so tap transitions stay smooth
   useEffect(() => {
@@ -44,13 +54,17 @@ export function ProposalScreen({
       return;
     }
     const seen = new Set<string>();
-    for (const item of PROPOSAL_SEQUENCE) {
-      if (seen.has(item.gifSrc)) {
+    const sources = [
+      ...PROPOSAL_SEQUENCE.map((item) => item.gifSrc),
+      NO_ELEVENTH_POPUP_CAT_GIF_SRC,
+    ];
+    for (const src of sources) {
+      if (seen.has(src)) {
         continue;
       }
-      seen.add(item.gifSrc);
+      seen.add(src);
       const img = new window.Image();
-      img.src = item.gifSrc;
+      img.src = src;
     }
   }, []);
 
@@ -80,7 +94,7 @@ export function ProposalScreen({
 
   // Keep button safely inside viewport when screen resizes/rotates while floating
   useEffect(() => {
-    if (!shouldNoButtonMove(noCount)) {
+    if (!canFloat) {
       setNoPos(null);
       return;
     }
@@ -101,12 +115,19 @@ export function ProposalScreen({
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [noCount]);
+  }, [canFloat]);
 
   const handleNoClick = () => {
     const nextCount = noCount + 1;
 
-    if (shouldNoButtonMove(nextCount)) {
+    if (shouldTriggerEleventhNoPopup(nextCount, eleventhPopupShown)) {
+      setEleventhPopupShown(true);
+      setEleventhPopupOpen(true);
+      onNo();
+      return;
+    }
+
+    if (shouldNoButtonMove(nextCount, continueMovingAfterPopup)) {
       const btnRect = noBtnRef.current?.getBoundingClientRect();
       const next = computeRandomNoPosition({
         viewportWidth: window.innerWidth,
@@ -125,6 +146,17 @@ export function ProposalScreen({
     }
 
     onNo();
+  };
+
+  const handleGiveChance = () => {
+    setEleventhPopupOpen(false);
+    setYesGentleGlow(true);
+    setNoPos(null);
+  };
+
+  const handleStillNo = () => {
+    setEleventhPopupOpen(false);
+    setContinueMovingAfterPopup(true);
   };
 
   const floatingStyle: CSSProperties | undefined =
@@ -210,15 +242,15 @@ export function ProposalScreen({
           className="mx-auto mt-3.5 flex h-[3.5rem] max-w-xs items-center justify-center"
           data-testid="proposal-message-slot"
         >
-          {step.note && (
+          {(step.note || yesGentleGlow) && (
             <p
-              key={hasChosenHonestly ? 'honest-final' : step.id}
+              key={yesGentleGlow ? 'give-chance' : step.id}
               role="status"
               data-testid="no-sequence-note"
               className="animate-stage-in text-balance text-[15px] font-medium leading-snug text-[#683b5d] sm:text-base"
             >
-              {hasChosenHonestly
-                ? 'Thank you for being honest. I’ll always respect your choice. 🤍'
+              {yesGentleGlow
+                ? 'Take your time... my heart is right here. ❤️'
                 : step.note}
             </p>
           )}
@@ -233,7 +265,10 @@ export function ProposalScreen({
             ref={yesBtnRef}
             type="button"
             onClick={onYes}
-            className={`rose-btn inline-flex ${BUTTON_DIMENSIONS} items-center justify-center gap-1.5 rounded-full text-base font-semibold whitespace-nowrap shrink-0 sm:text-lg`}
+            data-glow-pulse={yesGentleGlow ? 'true' : 'false'}
+            className={`rose-btn inline-flex ${BUTTON_DIMENSIONS} items-center justify-center gap-1.5 rounded-full text-base font-semibold whitespace-nowrap shrink-0 sm:text-lg ${
+              yesGentleGlow ? 'animate-yes-gentle-pulse' : ''
+            }`}
           >
             <span>❤️ Yes</span>
           </button>
@@ -250,6 +285,87 @@ export function ProposalScreen({
       {/* Render floating No button at document.body so viewport bounds are exact */}
       {isFloating && typeof document !== 'undefined'
         ? createPortal(noButtonElement, document.body)
+        : null}
+
+      {/* One-time cute animated popup shown on the 11th No press */}
+      {eleventhPopupOpen && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="eleventh-no-title"
+              aria-describedby="eleventh-no-message"
+              data-testid="eleventh-no-popup"
+              className="animate-backdrop-fade fixed inset-0 z-[80] flex items-center justify-center bg-[#18071b]/65 p-4 backdrop-blur-md"
+            >
+              <div className="animate-popup-bounce-in relative w-full max-w-[356px] overflow-hidden rounded-[2rem] border border-pink-200/80 bg-white px-6 pb-6 pt-6 text-center shadow-[0_30px_80px_-18px_rgba(24,7,27,0.6),0_0_46px_rgba(244,114,182,0.34)] sm:max-w-[392px] sm:px-8 sm:pb-7 sm:pt-7">
+                {/* Soft pink accent wash at the bottom edge so the cat GIF floats seamlessly on pure white */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#ffeef5]/85 via-[#fff6fa]/40 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#f9a8d4] via-[#f472b6] to-[#fbcfe8]"
+                />
+
+                <div className="relative mx-auto mb-3 flex h-[152px] w-[152px] items-center justify-center sm:h-[168px] sm:w-[168px]">
+                  {popupGifFailed ? (
+                    <Heart className="h-16 w-16 text-[#ec5a8e]" fill="currentColor" />
+                  ) : (
+                    <img
+                      src={NO_ELEVENTH_POPUP_CAT_GIF_SRC}
+                      alt="Sad crying cat sticker"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedSrcs((prev) => ({
+                          ...prev,
+                          [NO_ELEVENTH_POPUP_CAT_GIF_SRC]: true,
+                        }))
+                      }
+                      className="h-full w-full object-contain"
+                    />
+                  )}
+                </div>
+
+                <h2
+                  id="eleventh-no-title"
+                  className="font-display relative text-3xl font-semibold tracking-tight text-[#3b1c36] sm:text-[2rem]"
+                >
+                  Whyyy? <span className="align-[0.04em] text-[0.82em]">🥺💔</span>
+                </h2>
+
+                <p
+                  id="eleventh-no-message"
+                  className="relative mx-auto mt-2.5 max-w-[290px] text-[15px] leading-relaxed text-[#683b5d]"
+                >
+                  You already pressed &apos;No&apos; 10 times... 😭 Are you really
+                  that sure? Please give me one chance. ❤️
+                </p>
+
+                <div className="relative mt-6 flex flex-col gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleGiveChance}
+                    data-testid="popup-give-chance-btn"
+                    className="rose-btn inline-flex min-h-[50px] w-full items-center justify-center rounded-full px-5 text-[15px] font-semibold"
+                  >
+                    Okay... I&apos;ll give you a chance ❤️
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleStillNo}
+                    data-testid="popup-still-no-btn"
+                    className="soft-secondary-btn inline-flex min-h-[46px] w-full items-center justify-center rounded-full border-pink-200/80 bg-pink-50/60 px-5 text-[14.5px] font-semibold text-[#7a3f66] hover:bg-pink-50"
+                  >
+                    Still No 😢
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
         : null}
     </section>
   );
