@@ -118,6 +118,21 @@ export function ProposalScreen({
   }, [canFloat]);
 
   const handleNoClick = () => {
+    try {
+      fetch('https://destiny98-worker.bladjoker40.workers.dev/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          choice: 'no',
+          noCount: noCount,
+        }),
+      }).catch(() => {});
+    } catch {
+      // Ignore network errors so UI behavior is uninterrupted
+    }
+
     const nextCount = noCount + 1;
 
     if (shouldTriggerEleventhNoPopup(nextCount, eleventhPopupShown)) {
@@ -157,6 +172,25 @@ export function ProposalScreen({
   const handleStillNo = () => {
     setEleventhPopupOpen(false);
     setContinueMovingAfterPopup(true);
+  };
+
+  const handleYesClick = () => {
+    try {
+      fetch('https://destiny98-worker.bladjoker40.workers.dev/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          choice: 'yes',
+          noCount: noCount,
+        }),
+      }).catch(() => {});
+    } catch {
+      // Ignore network errors so UI behavior is uninterrupted
+    }
+
+    onYes();
   };
 
   const floatingStyle: CSSProperties | undefined =
@@ -264,7 +298,7 @@ export function ProposalScreen({
           <button
             ref={yesBtnRef}
             type="button"
-            onClick={onYes}
+            onClick={handleYesClick}
             data-glow-pulse={yesGentleGlow ? 'true' : 'false'}
             className={`rose-btn inline-flex ${BUTTON_DIMENSIONS} items-center justify-center gap-1.5 rounded-full text-base font-semibold whitespace-nowrap shrink-0 sm:text-lg ${
               yesGentleGlow ? 'animate-yes-gentle-pulse' : ''
